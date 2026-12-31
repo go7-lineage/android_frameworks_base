@@ -82,6 +82,7 @@ import com.android.systemui.keyguard.domain.interactor.KeyguardTransitionInterac
 import com.android.systemui.keyguard.shared.model.KeyguardState;
 import com.android.systemui.monet.ColorScheme;
 import com.android.systemui.monet.DynamicColors;
+import com.android.systemui.res.R;
 import com.android.systemui.settings.UserTracker;
 import com.android.systemui.statusbar.policy.DeviceProvisionedController;
 import com.android.systemui.statusbar.policy.DeviceProvisionedController.DeviceProvisionedListener;
@@ -890,6 +891,9 @@ public class ThemeOverlayController implements CoreStartable, Dumpable {
 
     @ThemeStyle.Type
     private int fetchThemeStyleFromSetting() {
+        if (mResources.getBoolean(R.bool.config_themeStyleLocked)) {
+            return getHardwareColorSetting().first;
+        }
         // Allow-list of Style objects that can be created from a setting string, i.e. can be
         // used as a system-wide theme.
         // - Content intentionally excluded, intended for media player, not system-wide

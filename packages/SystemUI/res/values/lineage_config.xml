@@ -79,4 +79,8 @@
 
     <!-- Whether to force notifications to take up the full width of the screen in landscape -->
     <bool name="config_fullWidthNotificationsInLandscape">false</bool>
+
+    <!-- Whether to always use the theme style from theming_defaults, ignoring the style
+         saved in theme_customization_overlay_packages (e.g. by the wallpaper picker) -->
+    <bool name="config_themeStyleLocked">false</bool>
 </resources>
