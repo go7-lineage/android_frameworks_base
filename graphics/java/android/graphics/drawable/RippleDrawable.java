@@ -344,6 +344,9 @@ public class RippleDrawable extends LayerDrawable {
     }
 
     private void setRippleActive(boolean active) {
+        if (active) {
+            return;
+        }
         if (mRippleActive != active) {
             mRippleActive = active;
             if (mState.mRippleStyle == STYLE_SOLID) {
