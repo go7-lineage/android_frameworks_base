@@ -181,6 +181,7 @@ import com.android.server.dreams.DreamManagerService;
 import com.android.server.emergency.EmergencyAffordanceService;
 import com.android.server.files.FileService;
 import com.android.server.flags.FeatureFlagsService;
+import com.android.server.frontlight.FrontlightService;
 import com.android.server.gpu.GpuService;
 import com.android.server.grammaticalinflection.GrammaticalInflectionService;
 import com.android.server.graphics.fonts.FontManagerService;
@@ -2672,6 +2673,10 @@ public final class SystemServer implements Dumpable {
             // Dreams (interactive idle-time views, a/k/a screen savers, and doze mode)
             t.traceBegin("StartDreamManager");
             mSystemServiceManager.startService(DreamManagerService.class);
+            t.traceEnd();
+
+            t.traceBegin("StartFrontlightService");
+            mSystemServiceManager.startService(FrontlightService.class);
             t.traceEnd();
 
             t.traceBegin("AddGraphicsStatsService");
