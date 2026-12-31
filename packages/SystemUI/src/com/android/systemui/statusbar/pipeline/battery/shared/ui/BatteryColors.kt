@@ -64,15 +64,21 @@ sealed interface BatteryColors {
         }
 
         data object Charging : LightTheme() {
-            override val fill = Color(0xFF18CC47)
+            override val glyph = Default.glyph
+            override val fill = Default.fill
+            override val backgroundWithGlyph = Default.backgroundWithGlyph
         }
 
         data object Error : LightTheme() {
-            override val fill = Color(0xFFFF0E01)
+            override val glyph = Default.glyph
+            override val fill = Default.fill
+            override val backgroundWithGlyph = Default.backgroundWithGlyph
         }
 
         data object PowerSave : LightTheme() {
-            override val fill = Color(0xFFFFC917)
+            override val glyph = Default.glyph
+            override val fill = Default.fill
+            override val backgroundWithGlyph = Default.backgroundWithGlyph
         }
 
         companion object {
@@ -100,15 +106,15 @@ sealed interface BatteryColors {
         }
 
         data object Charging : DarkTheme() {
-            override val fill = Color(0xFF18CC47)
+            override val fill = Default.fill
         }
 
         data object Error : DarkTheme() {
-            override val fill = Color(0xFFFF0E01)
+            override val fill = Default.fill
         }
 
         data object PowerSave : DarkTheme() {
-            override val fill = Color(0xFFFFC917)
+            override val fill = Default.fill
         }
 
         companion object {
