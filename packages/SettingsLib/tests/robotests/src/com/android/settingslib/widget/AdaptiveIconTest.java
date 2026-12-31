@@ -80,7 +80,7 @@ public class AdaptiveIconTest {
 
         icon.setBackgroundColor(Color.BLUE);
 
-        verify(background).setColorFilter(Color.BLUE, PorterDuff.Mode.SRC_ATOP);
+        verify(background).setColorFilter(Color.BLUE, PorterDuff.Mode.SRC_IN);
     }
 
     @Test

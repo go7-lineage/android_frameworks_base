@@ -96,7 +96,7 @@ public class AdaptiveIcon extends LayerDrawable {
      */
     public void setBackgroundColor(int color) {
         mBackgroundColor = color;
-        getDrawable(0).setColorFilter(color, PorterDuff.Mode.SRC_ATOP);
+        getDrawable(0).setColorFilter(color, PorterDuff.Mode.SRC_IN);
         Log.d(TAG, "Setting background color " + mBackgroundColor);
         mAdaptiveConstantState.mColor = color;
     }
