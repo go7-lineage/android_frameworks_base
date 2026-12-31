@@ -80,19 +80,24 @@ private suspend fun Animatable<Float, AnimationVector1D>.appear() =
 private suspend fun Animatable<Float, AnimationVector1D>.disappear() =
     animateTo(targetValue = 0f, animationSpec = IconDisappearSpec)
 
+private fun readWarmth() = SystemProperties.getInt(WARMTH_PROP, 0).coerceIn(0, WARMTH_MAX)
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun WarmthSliderContainer(modifier: Modifier = Modifier) {
+fun WarmthSliderContainer(visible: Boolean, modifier: Modifier = Modifier) {
     val description = stringResource(R.string.accessibility_warmth)
-    var value by remember {
-        mutableIntStateOf(SystemProperties.getInt(WARMTH_PROP, 0).coerceIn(0, WARMTH_MAX))
-    }
+    var value by remember { mutableIntStateOf(readWarmth()) }
+    LaunchedEffect(visible) { if (visible) value = readWarmth() }
     LaunchedEffect(Unit) {
         snapshotFlow { value }
             .drop(1)
             .collect { v ->
                 withContext(Dispatchers.IO) {
-                    kotlin.runCatching { SystemProperties.set(WARMTH_PROP, v.toString()) }
+                    kotlin.runCatching {
+                        if (SystemProperties.getInt(WARMTH_PROP, -1) != v) {
+                            SystemProperties.set(WARMTH_PROP, v.toString())
+                        }
+                    }
                 }
             }
     }

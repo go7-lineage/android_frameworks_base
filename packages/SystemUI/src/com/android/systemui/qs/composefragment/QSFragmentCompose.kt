@@ -962,7 +962,10 @@ constructor(
                             ),
                         modifier = Modifier.weight(1f),
                     )
-                    WarmthSliderContainer(modifier = Modifier.weight(1f))
+                    WarmthSliderContainer(
+                        visible = viewModel.isQsVisibleAndAnyShadeExpanded,
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
         }
