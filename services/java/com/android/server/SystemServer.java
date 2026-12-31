@@ -178,6 +178,7 @@ import com.android.server.devicestate.DeviceStateManagerService;
 import com.android.server.display.DisplayManagerService;
 import com.android.server.display.color.ColorDisplayService;
 import com.android.server.dreams.DreamManagerService;
+import com.android.server.eink.EinkRefreshService;
 import com.android.server.emergency.EmergencyAffordanceService;
 import com.android.server.files.FileService;
 import com.android.server.flags.FeatureFlagsService;
@@ -2582,6 +2583,10 @@ public final class SystemServer implements Dumpable {
 
             t.traceBegin("StartColorDisplay");
             mSystemServiceManager.startService(ColorDisplayService.class);
+            t.traceEnd();
+
+            t.traceBegin("StartEinkRefreshService");
+            mSystemServiceManager.startService(EinkRefreshService.class);
             t.traceEnd();
 
             // TODO(aml-jobscheduler): Think about how to do it properly.

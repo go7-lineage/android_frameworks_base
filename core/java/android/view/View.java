@@ -34901,6 +34901,18 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
         return null;
     }
 
+    /** @hide */
+    @UnsupportedAppUsage
+    public void refreshScreen(int mode) {
+        EinkRefresh.request(mode);
+    }
+
+    /** @hide */
+    @UnsupportedAppUsage
+    public void refreshScreen(int left, int top, int width, int height, int mode) {
+        EinkRefresh.request(mode);
+    }
+
     /**
      * Used to calculate the frame rate category of a View.
      *
