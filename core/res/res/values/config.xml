@@ -3090,6 +3090,10 @@
     -->
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">false</bool>
 
+    <!-- Packages that let the system suspend while one of them is the top app with the
+         screen on, once the user has not touched the device for a few seconds -->
+    <string-array name="config_einkReadingSuspendPackages" translatable="false" />
+
     <!-- Power Management: Specifies whether to decouple the interactive state of the
          device from the display on/off state.
 

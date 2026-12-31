@@ -471,6 +471,17 @@ public class PowerGroup {
         mLastUserActivityEvent = event;
     }
 
+    /**
+     * Moves the wake, user activity and button activity times back by {@code ms}, for time the
+     * system was suspended while this group stayed awake.
+     */
+    void shiftAwakeTimesBackLocked(long ms) {
+        mLastWakeTime -= ms;
+        mLastUserActivityTime -= ms;
+        mLastUserActivityTimeNoChangeLights -= ms;
+        mLastButtonActivityTime -= ms;
+    }
+
     public long getLastUserActivityTimeNoChangeLightsLocked() {
         return mLastUserActivityTimeNoChangeLights;
     }
