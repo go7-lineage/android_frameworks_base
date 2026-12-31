@@ -257,11 +257,7 @@ public class EdgeEffect {
 
     @EdgeEffectType
     private int getCurrentEdgeEffectBehavior() {
-        if (!ValueAnimator.areAnimatorsEnabled()) {
-            return TYPE_NONE;
-        } else {
-            return mEdgeEffectType;
-        }
+        return TYPE_NONE;
     }
 
     /**
